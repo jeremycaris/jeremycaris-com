@@ -1,6 +1,6 @@
 # jeremycaris.com
 
-Personal landing page built with [Astro](https://astro.build), deployed to [Cloudflare Pages](https://pages.cloudflare.com).
+Personal landing page built with [Astro](https://astro.build), deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/).
 
 ## Dev
 
@@ -11,14 +11,11 @@ npm run dev
 
 ## Deploy
 
-```bash
-npm run build
-npx wrangler pages deploy ./dist
-```
+Deployed as a Cloudflare Worker with static assets (see `wrangler.toml`).
 
-Or connect the repo to Cloudflare Pages with:
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
+```bash
+npm run deploy
+```
 
 ## Card images
 
