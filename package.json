@@ -9,6 +9,6 @@
     "deploy": "wrangler pages deploy ./dist"
   },
   "dependencies": {
-    "astro": "^5.10.0"
+    "astro": "^7.4.14"
   }
 }
