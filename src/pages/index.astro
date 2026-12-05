@@ -1,4 +1,6 @@
 ---
+import BookPromo from '../components/BookPromo.astro';
+
 const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB59F6/';
 ---
 
@@ -35,7 +37,7 @@ const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB5
         </div>
       </header>
 
-      <section class="book">
+      <section class="book" id="book">
         <img src="/img/book-cover.jpg" alt="A New &amp; Living Way book cover" width="720" height="1152" />
         <div class="book-info">
           <div class="mono">My Latest Book</div>
@@ -152,11 +154,13 @@ const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB5
       </section>
 
       <footer>
-        <div><span>Blog:</span><a href="https://fieldguideforlife.org" target="_blank" rel="noopener">FieldGuideForLife.org</a><a href="https://www.facebook.com/fieldguideforlife/" target="_blank" rel="noopener">Field Guide For Life on Facebook</a></div>
+        <div><span>Blog:</span><a href="https://fieldguideforlife.org" target="_blank" rel="noopener">FieldGuideForLife.org</a></div>
         <div><span>Other Projects:</span><a href="https://interpretmydream.ai" target="_blank" rel="noopener">InterpretMyDream.ai</a><a href="https://passgrinder.com" target="_blank" rel="noopener">PassGrinder.com</a></div>
         <div><span>© 2026</span></div>
       </footer>
     </main>
+
+    <BookPromo />
 
     <script>
       const el = document.getElementById('email-link');
@@ -167,11 +171,12 @@ const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB5
 
 <style is:global>
   :root {
-    --paper: oklch(0.965 0.014 85);
+    --paper: #1b1a18;
     --page: oklch(0.99 0.006 85);
-    --ink: #2b2722;
-    --green: #1f4a3a;
-    --muted: #6b655c;
+    --ink: #ece6db;
+    --green: #b8893a;
+    --green-text: #d9b36c;
+    --muted: #9a9388;
     --serif: 'Newsreader', Georgia, serif;
     --mono: 'IBM Plex Mono', monospace;
   }
@@ -267,7 +272,7 @@ const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB5
     font-style: italic;
     font-size: clamp(22px, 5.5vw, 28px);
     line-height: 1.35;
-    color: var(--green);
+    color: var(--green-text);
     max-width: 720px;
     text-wrap: balance;
   }
@@ -301,7 +306,7 @@ const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB5
 
   .btn-solid {
     background: var(--green);
-    color: #fbf7ef;
+    color: #1b1a18;
   }
 
   .btn-outline {
@@ -347,7 +352,7 @@ const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB5
     margin: 0;
     font-style: italic;
     font-size: 24px;
-    color: var(--green);
+    color: var(--green-text);
   }
 
   .book-buy {
@@ -355,7 +360,7 @@ const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB5
     margin-top: 8px;
     text-decoration: none;
     background: var(--green);
-    color: #fbf7ef;
+    color: #1b1a18;
     padding: 14px 24px;
     font-size: 18px;
     border-radius: 2px;
@@ -391,10 +396,10 @@ const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB5
 
   .device {
     position: relative;
-    background: #1b1a18;
+    background: #0d0c0b;
     padding: 30px;
     border-radius: 40px;
-    box-shadow: 0 0 0 1px #4a4640 inset, 0 0 0 2px #1b1a18, 0 30px 60px -28px rgba(43, 39, 34, 0.55);
+    box-shadow: 0 0 0 1px #4a4640 inset, 0 0 0 2px #0d0c0b, 0 30px 60px -28px rgba(43, 39, 34, 0.55);
   }
 
   .device-camera {
@@ -409,7 +414,11 @@ const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB5
   }
 
   .device-screen {
+    --green: #8a6420;
+    --ink: #2b2722;
+    --muted: #6b655c;
     position: relative;
+    color: var(--ink);
     background: var(--page);
     border-radius: 10px;
     overflow: hidden;
@@ -539,7 +548,7 @@ const amazon = 'https://www.amazon.com/New-Living-Way-Field-Christian/dp/B0HHZB5
   /* Footer */
 
   footer {
-    border-top: 1px solid #ddd3c2;
+    border-top: 1px solid #2e2b27;
     padding: 28px 56px;
     display: flex;
     flex-wrap: wrap;
