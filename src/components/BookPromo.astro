@@ -31,8 +31,9 @@
       book.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     });
 
-    // Hide once the top of the book section has scrolled into (or past) the viewport.
-    const update = () => box.classList.toggle('is-hidden', book.getBoundingClientRect().top < innerHeight);
+    // Hide once the book cover (not the section's top padding) has scrolled into (or past) the viewport.
+    const cover = book.querySelector('img') ?? book;
+    const update = () => box.classList.toggle('is-hidden', cover.getBoundingClientRect().top < innerHeight);
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
     update();
